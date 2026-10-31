@@ -1,0 +1,41 @@
+flowchart TB
+  subgraph CLIENTS["客户端"]
+    S["学生端 web-student:30096"]
+    O["运营端 ops-web:30097"]
+  end
+  GW["GraphQL 网关 + nginx-gateway(统一入口:路由/鉴权/限流/注入身份头)"]
+  subgraph SVC["八个微服务"]
+    IAM["iam 认证:31826"]
+    TEN["tenant 多租户:31965"]
+    COU["course 课程:31429"]
+    TEA["teaching 教学"]
+    AI["ai AI 检索"]
+    AGT["agent 智能体"]
+    OPS["ops 运营"]
+    RT["realtime-gateway 实时"]
+  end
+  subgraph SUP["支撑域"]
+    KT["kt-service 知识追踪"]
+    VR["vector-reranker 向量重排"]
+    LLM["ollama qwen2.5:14b 推理"]
+  end
+  subgraph DATA["4 个数据存储 + 中间件"]
+    TIDB[("TiDB 主库")]
+    CRDB[("CockroachDB 备份侧")]
+    NEB[("NebulaGraph 产业图谱")]
+    MIL[("Milvus 向量库")]
+  end
+  PULS{{"Pulsar 事件总线"}}
+  REDIS[("Redis")]
+  K8S["K8s 集群(ns:qianrenqianmian)"]
+
+  S --> GW
+  O --> GW
+  GW --> SVC
+  SVC --> DATA
+  SVC --> PULS
+  SVC --> SUP
+  SUP --> DATA
+  SVC --- REDIS
+  K8S -.承载全部.-> SVC
+  K8S -.承载.-> DATA

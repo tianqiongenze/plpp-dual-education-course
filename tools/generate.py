@@ -17,6 +17,7 @@ S = load("sessions_a").SESSIONS_A + load("sessions_b").SESSIONS_B
 def task_sheet(s):
     L = [f"# 学习任务单 {s['num']}:{s['title']}\n",
          f"> 学习领域 {s['lf']} | 第 {s['week']} 周 | 4 课时(180min)| 双元制六步法+费曼讲台\n",
+         "> 姓名:________ 组号:______ 本课角色:________ 日期:________\n",
          "## 布鲁姆目标(本课你要达到)\n"]
     for lv, t in s["bloom"]:
         L.append(f"- **[{lv}]** {t}")
@@ -45,6 +46,16 @@ def task_sheet(s):
              "规程:白纸讲授 6min(不看笔记)→同伴追问 4min(卡壳即回炉)→类比压缩 3min。"
              "未过检查清单的小组不得上台。\n")
     L.append("\n## 课程思政(3 分钟)\n" + s.get("sizheng", ""))
+    for name, cols, n in s.get("fill_tables", []):
+        L.append(f"\n## 实训记录表·{name}(留白填写:打印工单手写,电子版直接填)\n")
+        L.append("| " + " | ".join(cols) + " |")
+        L.append("|" + "---|" * len(cols))
+        for _ in range(n):
+            L.append("|" + "　 |" * len(cols))
+    if s.get("mmd"):
+        L.append("\n## 本课图示\n")
+        L.append("```mermaid\n" + s["mmd"] + "\n```\n")
+        L.append("*图示源码同步于 tools/generate.py(数据源)与 docs/diagrams/。*")
     L.append("## 课后作业\n")
     for h in s["homework"]:
         L.append(f"- {h}")
@@ -101,6 +112,9 @@ def lesson_plan(s):
         L.append(f"- {h}")
     L.append("\n## 10. 板书设计\n"
              "左板:本课目标(三层) | 中板:核心流程图(随精讲生长) | 右板:实训进度墙(各组勾验状态)\n")
+    if s.get("mmd"):
+        L.append("\n## 11. 本课核心图示(投屏用)\n")
+        L.append("```mermaid\n" + s["mmd"] + "\n```\n")
     return "\n".join(L)
 
 # ---------- PPTX ----------

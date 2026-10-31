@@ -37,7 +37,13 @@ dict(num="S01", title="项目启动:认识千人千面平台", lf="LF1", week=1,
  score="服务地图完整性(40%)+健康检查证据(30%)+口头解释闭环(30%)",
  precheck=["机房电脑已装 git 与 curl(不会装举手,用教师预置环境)","能打开终端并成功执行第一条命令"],
  safety="L1(全只读:克隆/健康检查/画图)",
- sizheng="16 万学生的真实数据在你面前——第一课先立规矩:《个人信息保护法》红线,实训全程用脱敏数据与测试账号;TiDB 等国产开源技术栈的信创自信,从认识它开始。"),
+ sizheng="16 万学生的真实数据在你面前——第一课先立规矩:《个人信息保护法》红线,实训全程用脱敏数据与测试账号;TiDB 等国产开源技术栈的信创自信,从认识它开始。",
+ fill_tables=[("服务状态表",["服务","NodePort","期望","实际"], 8)],
+ mmd='''flowchart LR
+  A["入口层:网关/NodePort"] --> B["服务层:8 微服务 iam/tenant/course/teaching/ai/agent/ops/realtime"]
+  B --> C["数据层:TiDB/CRDB/NebulaGraph/Milvus"]
+  B --> D["事件层:Pulsar 总线"]
+  B --> E["支撑域:kt-service/vector-reranker"]'''),
 
 dict(num="S02", title="需求工程:对标申报书与追溯矩阵", lf="LF1", week=2,
  bloom=[("解","解释'追溯矩阵'如何把需求逐条映射到代码/测试"),
@@ -67,7 +73,11 @@ dict(num="S02", title="需求工程:对标申报书与追溯矩阵", lf="LF1", w
  score="对账表证据链质量(50%)+用户故事可测性(30%)+审计方法复述(20%)",
  precheck=["能说出'四层读图法'四层名","个人服务地图已上传"],
  safety="L1(全只读:读文档/查代码/写对账表)",
- sizheng="HSA 诚实自评铁律=工程界的学术诚信:虚标数据与论文造假同质。求真,是工程师的第一职业道德。"),
+ sizheng="HSA 诚实自评铁律=工程界的学术诚信:虚标数据与论文造假同质。求真,是工程师的第一职业道德。",
+ fill_tables=[("五行对账表",["声称","实际","证据命令","输出摘要","判定"], 5)],
+ mmd='''flowchart LR
+  A["需求条目(ID)"] --> B["设计文档"] --> C["代码模块"] --> D["测试用例"] --> E["运行证据"]
+  E -.断链即虚标.-> A'''),
 
 dict(num="S03", title="微服务架构总览与网关信任链", lf="LF2", week=3,
  bloom=[("解","解释零信任:服务为何只信网关注入的头"),
@@ -99,7 +109,13 @@ dict(num="S03", title="微服务架构总览与网关信任链", lf="LF2", week=
  score="三组实验证据(50%)+报告结论准确(30%)+反向测试(20%)",
  precheck=["能说出 401 与 403 的区别","curl -H 加请求头语法已练(S02 课后)"],
  safety="L2 中'带头伪造角色'实验仅限教师授权的教学演示租户(生产伪造身份头=入侵行为)",
- sizheng="白帽与黑帽一线之隔:同样的技能,授权内是安全工程,授权外是《网络安全法》违法行为。敬畏规则,是技术人的底线。"),
+ sizheng="白帽与黑帽一线之隔:同样的技能,授权内是安全工程,授权外是《网络安全法》违法行为。敬畏规则,是技术人的底线。",
+ fill_tables=[("信任链实验记录表",["组别","请求描述","带头情况","状态码","结论"], 4)],
+ mmd='''flowchart LR
+  C["客户端"] -->|不带信任头| G["nginx-gateway 验签+注入头"]
+  G -->|X-Gateway-Verified=1| F["HeaderAuthFilter 只信头"]
+  F -->|合法| API["接口 200"]
+  F -->|无头/低角色| X["403=安全设计"]'''),
 
 dict(num="S04", title="platform-common 公共包与契约", lf="LF2", week=4,
  bloom=[("解","解释'公共能力下沉共享包'纪律(≥2 服务共用必下沉)"),
@@ -129,7 +145,14 @@ dict(num="S04", title="platform-common 公共包与契约", lf="LF2", week=4,
  score="指纹一致性(40%)+事故卡四栏质量(40%)+口头解释(20%)",
  precheck=["能举出'公共能力'3 个例子(事件/鉴权/DTO)","docker run hello-world 跑通过"],
  safety="L2(覆盖 vendored jar 与 docker build 需教师授权;操作前后 git status 确认工作区干净)",
- sizheng="一个'复制粘贴'习惯让四服务集体崩溃——工程纪律不是繁文缛节,而是对系统与同事的责任心;把公共能力沉下去、把契约守起来,就是精益求精的工匠精神。"),
+ sizheng="一个'复制粘贴'习惯让四服务集体崩溃——工程纪律不是繁文缛节,而是对系统与同事的责任心;把公共能力沉下去、把契约守起来,就是精益求精的工匠精神。",
+ fill_tables=[("五份指纹盘点表",["服务目录","platform-common.jar md5","与基准一致?"], 5)],
+ mmd='''flowchart LR
+  J["最新构建 platform-common.jar"] -->|覆盖五份| V["各服务目录 vendored .mvn/jar"]
+  V --> B["docker build 镜像"]
+  B --> BVV["BVV:镜像内 class 指纹=新 jar?"]
+  BVV -->|一致| OK["运行即最新"]
+  BVV -->|不一致| BAD["CrashLoop(旧拷贝事故)"]'''),
 
 dict(num="S05", title="IAM 认证授权与多租户", lf="LF2", week=5,
  bloom=[("应","实现登录→取 token→携租户头调接口的完整脚本"),
@@ -159,7 +182,14 @@ dict(num="S05", title="IAM 认证授权与多租户", lf="LF2", week=5,
  score="脚本可复用性(40%)+越权分支完整性(40%)+身份链讲解(20%)",
  precheck=["base64 编解码原理能一句话说清","HTTP 请求头概念已过关(S03)"],
  safety="L2(越权三分支实验限教学租户;口令随堂发放,禁写入提交与截图)",
- sizheng="'A 租户绝对不能看到 B 租户的数据'——《个人信息保护法》《数据安全法》在代码里的落地就是隔离与授权;越权测试是守护而非攻击。"),
+ sizheng="'A 租户绝对不能看到 B 租户的数据'——《个人信息保护法》《数据安全法》在代码里的落地就是隔离与授权;越权测试是守护而非攻击。",
+ fill_tables=[("越权三分支记录表",["分支","请求要点","预期","实际"], 3)],
+ mmd='''flowchart LR
+  L["登录 iam"] -->|JWT(Bearer)+X-Tenant-Id| G["网关验签,注入身份头"]
+  G --> F["服务 Filter 校验"]
+  F --> P["@PreAuthorize 角色校验"]
+  P -->|sub/roles/tenant_id 全过| OK["200"]
+  P -->|任一不过| X["403/隔离空数据"]'''),
 
 dict(num="S06", title="TiDB 分布式架构与数据中台", lf="LF3", week=6,
  bloom=[("解","解释 TiDB/TiKV/PD 三组件分工与 HTAP 概念"),
@@ -189,7 +219,13 @@ dict(num="S06", title="TiDB 分布式架构与数据中台", lf="LF3", week=6,
  score="行数表准确性(50%)+协议差异分析(30%)+类比质量(20%)",
  precheck=["MySQL 客户端能连本地库执行 SHOW DATABASES","SELECT COUNT(*) 会用"],
  safety="L1(只读:连库/统计/对比;凭据用教师发的只读账号)",
- sizheng="TiDB 是国产分布式数据库的代表作——信创生态背后是一代工程师对自主可控的追求;数字背后是 16 万学生的隐私,行数统计只看规模不看内容。"),
+ sizheng="TiDB 是国产分布式数据库的代表作——信创生态背后是一代工程师对自主可控的追求;数字背后是 16 万学生的隐私,行数统计只看规模不看内容。",
+ fill_tables=[("核心表行数表",["库名","表名","行数(或估算)","耗时","备注"], 10)],
+ mmd='''flowchart TB
+  APP["应用/客户端(MySQL 协议 30210)"] --> SQL["TiDB Server:SQL 层(无状态)"]
+  SQL --> TIKV["TiKV:行存 KV(数据)"]
+  SQL --> PD["PD:调度+TSO"]
+  SQL -.对比.-> CRDB["CRDB(PG 协议 30257,备份侧)"]'''),
 
 dict(num="S07", title="数据同步工程:水位增量与幂等", lf="LF3", week=7,
  bloom=[("应","运行 TiDB→CRDB 同步并验证行数对齐"),
@@ -220,7 +256,13 @@ dict(num="S07", title="数据同步工程:水位增量与幂等", lf="LF3", week
  score="事故剖析深度(40%)+对账证据(40%)+防御用例(20%)",
  precheck=["能连 TiDB 查行数(S06 检查过)","Python 依赖安装(pip install -r)已练"],
  safety="L2(破坏实验须 git 检查点+限时还原;真跑限教师指定表,禁多组并发写同一库)",
- sizheng="真实事故里工程师没有甩锅,而是把根因写成教材——诚实复盘是最好的职业操守;防御性编程是工程师对'尚未发生的故障'的谨慎义务。"),
+ sizheng="真实事故里工程师没有甩锅,而是把根因写成教材——诚实复盘是最好的职业操守;防御性编程是工程师对'尚未发生的故障'的谨慎义务。",
+ fill_tables=[("同步对账表",["表名","TiDB 行数","CRDB 行数","差值","结论"], 3)],
+ mmd='''flowchart LR
+  A["读水位 defaultdb._sync_meta"] --> B["搬增量(updated_at>水位)"]
+  B --> C["upsert 幂等写入(ON CONFLICT)"]
+  C --> D["写回新水位"]
+  X["事故点:get_wm 拿 teaching_db 连接查 defaultdb→UndefinedTable"] -.冒烟不经过.-> A'''),
 
 dict(num="S08", title="NebulaGraph 知识图谱实战", lf="LF4", week=8,
  bloom=[("解","解释图 space/tag/edge 模型与 host/space 关系"),
@@ -253,5 +295,13 @@ dict(num="S08", title="NebulaGraph 知识图谱实战", lf="LF4", week=8,
  score="灌数证据(40%)+STATS 对齐(40%)+查询讲解(20%)",
  precheck=["能一句话说清图数据库与关系表的一处区别","kubectl exec 命令已随教师演示练过"],
  safety="L3 中 DROP SPACE/DROP HOSTS 仅教师演示(含录屏回放);学生限重建与灌数(L2)",
- sizheng="产业知识图谱服务岗位推荐——技术要服务于人的发展;处置 host 失联先想'爆炸半径'再动手,如同医生先评估手术风险。"),
+ sizheng="产业知识图谱服务岗位推荐——技术要服务于人的发展;处置 host 失联先想'爆炸半径'再动手,如同医生先评估手术风险。",
+ fill_tables=[("灌数验证表",["步骤","目标","fail 数/结果","证据"], 4)],
+ mmd='''flowchart LR
+  A["USE kg33618 建会话"] --> B["灌 schema(fail=0)"]
+  B --> C["灌 seed(fail=0)"]
+  C --> D["SUBMIT JOB STATS→SHOW JOBS 轮询"]
+  D --> E["SHOW STATS:顶点 335=271+50+14,边 590=221+271+50+48"]
+  E --> F["MATCH 验证'CAN总线报文解析'"]
+  H["host 失联→分区不可用→查询超时"] -.排查入口.-> A'''),
 ]

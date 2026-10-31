@@ -1,0 +1,35 @@
+gantt
+    title 16 周授课甘特图(每周 4 课时;M=里程碑,T=测验;日期以学期校历为准,此处以 3 月开学为例)
+    dateFormat YYYY-MM-DD
+    axisFormat %m月
+    section LF1 认知与需求
+    S01 项目启动       :done, s1, 2026-03-02, 7d
+    S02 需求工程       :s2, after s1, 7d
+    section LF2 架构与基座
+    S03 网关信任链     :s3, after s2, 7d
+    S04 platform-common :s4, after s3, 7d
+    S05 IAM 多租户     :s5, after s4, 7d
+    section LF3 数据层
+    S06 TiDB           :s6, after s5, 7d
+    S07 数据同步       :s7, after s6, 7d
+    section LF4 AI 基础设施
+    S08 NebulaGraph+T1 :s8, after s7, 7d
+    S09 Milvus+RAG     :s9, after s8, 7d
+    section LF5 智能体
+    S10 LLM 编排       :s10, after s9, 7d
+    S11 事件联动+M3    :s11, after s10, 7d
+    section LF6 教学核心域
+    S12 知识追踪       :s12, after s11, 7d
+    S13 SRS+T2         :s13, after s12, 7d
+    section LF7 可靠性
+    S14 Outbox         :s14, after s13, 7d
+    S15 韧性工程       :s15, after s14, 7d
+    section LF8 交付
+    S16 压测+M4 答辩   :crit, s16, after s15, 7d
+    section 里程碑与测验
+    M1(第5周)          :milestone, m1, after s5, 0d
+    M2(第9周)          :milestone, m2, after s9, 0d
+    T1(第8周)          :milestone, t1, after s8, 0d
+    M3(第11周)         :milestone, m3, after s11, 0d
+    T2(第13周)         :milestone, t2, after s13, 0d
+    M4(第16周)         :crit, milestone, m4, after s16, 0d
