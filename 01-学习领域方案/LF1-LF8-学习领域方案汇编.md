@@ -10,7 +10,7 @@
 
 **学习情境**:
 - S01 平台全景认知(4):8 服务地图、端到端一次学习旅程(注册→学习→测评→掌握度→路径);
-- S02 需求工程与文档对账(2+... 合并第 2 周课):对照申报书/AUDIT 审计报告,复现"3 高估 2 低估"诊断过程。
+- S02 需求工程与文档对账(2 课时理论+2 课时实训,与第 2 周课合并实施):对照申报书/AUDIT 审计报告,复现"3 高估 2 低估"诊断过程。
 
 **关键资源**:PLPP README、PROGRESS.md(阶段 1–13)、docs/AUDIT_DOC_VS_CODE_2026-10-24.md、软件著作权文档。
 
@@ -25,7 +25,7 @@
 **学习情境**:
 - S03 网关与信任链(4):nginx-gateway 注入 X-Gateway-Verified 的零信任设计;NodePort 直连 403 复现实验;
 - S04 platform-common 公共包(4):共享包 vs 复制,vendored jar 陈旧事故复盘,构建链实操;
-- S05 IAM 多租户(2 + 第 5 周课余):JWT 结构(sub/roles/tenant_id 实测值)、登录链路脚本、越权用例。
+- S05 IAM 多租户(2 课时理论,实训并入第 5 周课内):JWT 结构(sub/roles/tenant_id 实测值)、登录链路脚本、越权用例。
 
 **关键资源**:nginx-gateway/、iam-service/、platform-common/、k8s/base/(NodePort 表)。
 
@@ -128,3 +128,5 @@
 | LF6 | S12-S13 | — | OCC 攻防 |
 | LF7 | S14-S15 | — | Outbox/降级 |
 | LF8 | S16 | M4 | 压测复核 |
+
+> 注:LF6/LF7 无独立里程碑对接,第 12-15 周以 M3 复盘与 M4 答辩准备为阶段牵引。
