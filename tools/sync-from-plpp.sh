@@ -11,8 +11,8 @@ STAGE=$(grep -oE "^## 阶段[0-9]+" "$PLPP/PROGRESS.md" 2>/dev/null | tail -1 | 
 DEST="$COURSE_ROOT/project-references/$DATE-stage$STAGE"
 mkdir -p "$DEST"
 cp "$PLPP/PROGRESS.md" "$DEST/" 2>/dev/null || echo "[sync] warn: PROGRESS.md not found, skipped"
-for f in AUDIT_DOC_VS_CODE_2026-10-24.md PERFORMANCE_TEST_REPORT.md \
-         DEPLOYMENT_OPERATIONS_MANUAL.md MANUAL_TESTING_GUIDE.md \
+for f in AUDIT_DOC_VS_CODE_2026-10-24.md PERFORMANCE_LOAD_TEST_REPORT.md \
+         DEPLOYMENT_2NODE_RANCHER.md MANUAL_TEST_GUIDE_LAN.md \
          100K_ZERO_FAILURE_TEST_REPORT.md; do
   if [ -f "$PLPP/docs/$f" ]; then
     cp "$PLPP/docs/$f" "$DEST/"
